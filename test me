@@ -1,1 +1,36 @@
+START
 
+REPEAT
+    Computer picks a random number from 1 to 100
+    Set attempts to 0
+    Set guessedCorrectly to FALSE
+    WHILE attempts < 7 AND guessedCorrectly = FALSE
+
+        Ask user to guess the number
+        Get user's guess
+        Add 1 to attempts
+
+        IF user's guess = computer,s number THEN
+            Display "You win!"
+            Ser guessedCorrectly to TRUE
+
+        ELSE IF attempts < 7 THEN
+            Display "Wrong guess. Try again!"
+
+        END IF
+     END WHILE
+
+     IF guessedCorrectly = FALSE THEN
+         Display "You Lose!"
+         Display "The number was " + computer,s number
+     END IF
+
+     Ask user "Do you want to play again? (yes/no)"
+     Get user's answer
+
+UNTIL user's answer = "no"
+
+Display "Thanks for playing!"
+
+END
+     
