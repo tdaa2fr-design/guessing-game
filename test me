@@ -1,36 +1,32 @@
 START
 
-REPEAT
-    Computer picks a random number from 1 to 100
-    Set attempts to 0
-    Set guessedCorrectly to FALSE
-    WHILE attempts < 7 AND guessedCorrectly = FALSE
+    DISPLAY "Welcome to the Number Guessing Game!"
 
-        Ask user to guess the number
-        Get user's guess
-        Add 1 to attempts
+    SET secretNumber = RANDOM NUMBER BETWEEN 1 AND 100
+    SET guess = 0
+    SET attempts = 0
 
-        IF user's guess = computer,s number THEN
-            Display "You win!"
-            Ser guessedCorrectly to TRUE
+    WHILE guess IS NOT EQUAL TO secretNumber
 
-        ELSE IF attempts < 7 THEN
-            Display "Wrong guess. Try again!"
+        DISPLAY "Guess a number between 1 and 100"
+        INPUT guess
+
+        INCREASE attempts BY 1
+
+        IF guess IS GREATER THAN secretNumber THEN
+            DISPLAY "Too high! Try again."
+
+        ELSE IF guess IS LESS THAN secretNumber THEN
+            DISPLAY "Too low! Try again."
+
+        ELSE
+            DISPLAY "Congratulations! You guessed the number!"
+            DISPLAY "It took you", attempts, "attempts."
 
         END IF
-     END WHILE
 
-     IF guessedCorrectly = FALSE THEN
-         Display "You Lose!"
-         Display "The number was " + computer,s number
-     END IF
+    END WHILE
 
-     Ask user "Do you want to play again? (yes/no)"
-     Get user's answer
-
-UNTIL user's answer = "no"
-
-Display "Thanks for playing!"
+    DISPLAY "Thanks for playing!"
 
 END
-     
